@@ -1,8 +1,8 @@
-
 /* =========================================
    CODE CALCULATOR STUDIO 3.0
    INTERACTIVE PLATFORM ENGINE
 ========================================= */
+
 
 // 1. WORKSPACE NAVIGATION
 
@@ -17,9 +17,39 @@ function showPage(pageId) {
 
     if (selectedPage) {
         selectedPage.classList.add("active");
+
+        // Update the browser address
+        if (pageId === "relaxation") {
+            history.pushState(null, "", "/relaxation");
+        } else if (pageId === "home") {
+            history.pushState(null, "", "/");
+        } else {
+            history.pushState(null, "", "/#" + pageId);
+        }
+
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
 }
+
+// Open the correct page when someone visits a direct link
+function loadDirectPage() {
+    const path = window.location.pathname.toLowerCase();
+
+    if (path.replace(/\/+$/, "") === "/relaxation") {
+        showPage("relaxation");
+    } else {
+        const hash = window.location.hash.replace("#", "");
+        const validPages = [
+            "home", "calculator", "cbc", "revision", "tutor"
+        ];
+
+        showPage(validPages.includes(hash) ? hash : "home");
+    }
+}
+
+// Support browser back and forward buttons
+window.addEventListener("popstate", loadDirectPage);
+
 
 
 // 2. SCIENTIFIC CALCULATOR
@@ -393,5 +423,7 @@ tutorForm.addEventListener("submit", function(event) {
 
 document.addEventListener("DOMContentLoaded", function() {
     updateCalculator();
+    loadDirectPage();
+
     console.log("Code Calculator Studio 3.0 is ready!");
 });
