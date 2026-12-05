@@ -2,77 +2,230 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Code Calculator Studio 3.0</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081426">
+  <title>Code Calculator Studio 3.0</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="header">
-        <div class="logo">CCS <span>3.0</span></div>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#calculator">Calculator</a>
-            <a href="#learning">Learning</a>
-            <a href="#about">About</a>
-        </nav>
-    </header>
+<header class="topbar">
+  <a class="brand" href="#home" onclick="showPage('home')">
+    CCS<span>3.0</span>
+  </a>
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('calculator')">Calculator</button>
+    <button onclick="showPage('cbc')">CBC Grades</button>
+    <button onclick="showPage('revision')">Revision</button>
+    <button onclick="showPage('tutor')">AI Tutor</button>
+  </nav>
+</header>
 
-    <main>
-        <section class="hero" id="home">
-            <h1>Welcome to Code Calculator Studio</h1>
-            <p>Your smarter way to calculate, learn, revise and succeed.</p>
-            <a href="#learning" class="btn">Start Learning</a>
-        </section>
+<main>
 
-        <section class="features" id="learning">
-            <h2>Explore Our Platform</h2>
+<!-- HOME DASHBOARD -->
+<section class="page active" id="home">
+  <div class="hero">
+    <span class="eyebrow">YOUR DIGITAL LEARNING COMPANION</span>
+    <h1>Learn smarter.<br><span>Achieve more.</span></h1>
+    <p>Calculate, revise, explore and improve your academic performance with Code Calculator Studio.</p>
+    <button class="primary-btn" onclick="showPage('revision')">
+      Explore Learning →
+    </button>
+  </div>
 
-            <div class="feature-grid">
+  <h2 class="section-heading">Explore your workspace</h2>
+  <div class="dashboard-grid">
 
-                <div class="feature-card" id="calculator">
-                    <h3>Scientific Calculator</h3>
-                    <p>Solve mathematical problems quickly and easily.</p>
-                    <button onclick="openCalculator()">Open Calculator</button>
-                </div>
+    <article class="dashboard-card blue">
+      <div class="card-icon">🧮</div>
+      <h3>Scientific Calculator</h3>
+      <p>Perform calculations using a modern interactive keypad.</p>
+      <button onclick="showPage('calculator')">Open Calculator →</button>
+    </article>
 
-                <div class="feature-card">
-                    <h3>CBC Grade Calculator</h3>
-                    <p>Calculate and track your academic performance.</p>
-                    <button onclick="openCBC()">Calculate Grades</button>
-                </div>
+    <article class="dashboard-card purple">
+      <div class="card-icon">📊</div>
+      <h3>CBC Grade Calculator</h3>
+      <p>Calculate subject percentages and academic averages.</p>
+      <button onclick="showPage('cbc')">Calculate Grades →</button>
+    </article>
 
-                <div class="feature-card">
-                    <h3>Revision Centre</h3>
-                    <p>Access revision materials and practice questions.</p>
-                    <button onclick="openRevision()">Start Revision</button>
-                </div>
+    <article class="dashboard-card green">
+      <div class="card-icon">📚</div>
+      <h3>Revision Centre</h3>
+      <p>Explore subjects, study notes and practice questions.</p>
+      <button onclick="showPage('revision')">Start Revision →</button>
+    </article>
 
-                <div class="feature-card">
-                    <h3>AI Study Tutor</h3>
-                    <p>Get help understanding difficult academic concepts.</p>
-                    <button onclick="openTutor()">Meet Your Tutor</button>
-                </div>
+    <article class="dashboard-card orange">
+      <div class="card-icon">🤖</div>
+      <h3>AI Study Tutor</h3>
+      <p>Visit your dedicated academic assistance workspace.</p>
+      <button onclick="showPage('tutor')">Meet Your Tutor →</button>
+    </article>
 
-            </div>
-        </section>
+  </div>
+</section>
 
-        <section class="about" id="about">
-            <h2>About Code Calculator Studio</h2>
-            <p>
-                Code Calculator Studio is an educational platform
-                designed to support students through technology,
-                mathematics, coding and interactive learning.
-            </p>
-        </section>
-    </main>
+<!-- SCIENTIFIC CALCULATOR -->
+<section class="page" id="calculator">
+  <button class="back-btn" onclick="showPage('home')">← Dashboard</button>
+  <div class="workspace">
+    <span class="eyebrow">MATHEMATICS WORKSPACE</span>
+    <h1>Scientific Calculator</h1>
+    <p>Calculate with speed and accuracy.</p>
 
-    <footer>
-        <p>© 2026 Code Calculator Studio 3.0. All rights reserved.</p>
-    </footer>
+    <div class="calculator">
+      <div class="calc-display">
+        <div id="calc-history">Ready for calculation</div>
+        <input id="calc-screen" value="0" readonly aria-label="Calculator display">
+      </div>
 
-    <script src="script.js"></script>
+      <div class="calc-grid">
+        <button onclick="calcClear()" class="danger">AC</button>
+        <button onclick="calcDelete()">DEL</button>
+        <button onclick="calcAppend('(')">(</button>
+        <button onclick="calcAppend(')')">)</button>
+
+        <button onclick="calcAppend('sin(')">sin</button>
+        <button onclick="calcAppend('cos(')">cos</button>
+        <button onclick="calcAppend('tan(')">tan</button>
+        <button onclick="calcAppend('/')">÷</button>
+
+        <button onclick="calcAppend('7')">7</button>
+        <button onclick="calcAppend('8')">8</button>
+        <button onclick="calcAppend('9')">9</button>
+        <button onclick="calcAppend('*')">×</button>
+
+        <button onclick="calcAppend('4')">4</button>
+        <button onclick="calcAppend('5')">5</button>
+        <button onclick="calcAppend('6')">6</button>
+        <button onclick="calcAppend('-')">−</button>
+
+        <button onclick="calcAppend('1')">1</button>
+        <button onclick="calcAppend('2')">2</button>
+        <button onclick="calcAppend('3')">3</button>
+        <button onclick="calcAppend('+')">+</button>
+
+        <button onclick="calcAppend('Math.sqrt(')">√</button>
+        <button onclick="calcAppend('0')">0</button>
+        <button onclick="calcAppend('.')">.</button>
+        <button onclick="calcAppend('Math.PI')">π</button>
+
+        <button onclick="calcAppend('Math.pow(')">xʸ</button>
+        <button onclick="calcAppend('%')">%</button>
+        <button onclick="calcCalculate()" class="equals">=</button>
+      </div>
+      <p class="calc-note">Trigonometric functions use degrees.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CBC CALCULATOR -->
+<section class="page" id="cbc">
+  <button class="back-btn" onclick="showPage('home')">← Dashboard</button>
+  <div class="workspace">
+    <span class="eyebrow">ACADEMIC PERFORMANCE</span>
+    <h1>CBC Average Calculator</h1>
+    <p>Enter your subject marks to calculate your average percentage.</p>
+
+    <div class="tool-panel">
+      <div class="form-group">
+        <label for="student-name">Student name (optional)</label>
+        <input id="student-name" placeholder="Enter student name">
+      </div>
+
+      <div id="subject-list">
+        <div class="subject-row">
+          <input class="subject-name" placeholder="Subject">
+          <input class="subject-score" type="number" min="0" placeholder="Marks">
+          <input class="subject-total" type="number" min="1" placeholder="Out of">
+        </div>
+        <div class="subject-row">
+          <input class="subject-name" placeholder="Subject">
+          <input class="subject-score" type="number" min="0" placeholder="Marks">
+          <input class="subject-total" type="number" min="1" placeholder="Out of">
+        </div>
+      </div>
+
+      <button class="secondary-btn" onclick="addSubject()">+ Add Subject</button>
+      <button class="primary-btn full-btn" onclick="calculateCBC()">Calculate Average</button>
+
+      <div id="cbc-result" class="result-panel" aria-live="polite">
+        Your academic report will appear here.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVISION CENTRE -->
+<section class="page" id="revision">
+  <button class="back-btn" onclick="showPage('home')">← Dashboard</button>
+  <div class="workspace">
+    <span class="eyebrow">KNOWLEDGE HUB</span>
+    <h1>Revision Centre</h1>
+    <p>Choose a subject and begin your learning journey.</p>
+
+    <div class="subject-grid">
+      <button class="subject-card" onclick="openRevisionSubject('Mathematics')">➗<strong>Mathematics</strong><small>Numbers and problem solving</small></button>
+      <button class="subject-card" onclick="openRevisionSubject('Physics')">⚡<strong>Physics</strong><small>Discover how things work</small></button>
+      <button class="subject-card" onclick="openRevisionSubject('Chemistry')">🧪<strong>Chemistry</strong><small>Explore matter and reactions</small></button>
+      <button class="subject-card" onclick="openRevisionSubject('Biology')">🌱<strong>Biology</strong><small>Understand living things</small></button>
+      <button class="subject-card" onclick="openRevisionSubject('ICT')">💻<strong>ICT</strong><small>Technology and computing</small></button>
+      <button class="subject-card" onclick="openRevisionSubject('History')">🏛️<strong>History</strong><small>Explore the past</small></button>
+    </div>
+
+    <div id="revision-content" class="tool-panel" aria-live="polite">
+      <h2>Your revision classroom</h2>
+      <p>Select a subject above to open its learning area.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AI TUTOR -->
+<section class="page" id="tutor">
+  <button class="back-btn" onclick="showPage('home')">← Dashboard</button>
+  <div class="workspace">
+    <span class="eyebrow">PERSONAL LEARNING ASSISTANT</span>
+    <h1>AI Study Tutor</h1>
+    <p>Your dedicated space for academic questions and learning support.</p>
+
+    <div class="chat-panel">
+      <div class="chat-heading">
+        <div class="tutor-avatar">🤖</div>
+        <div>
+          <strong>CCS Study Assistant</strong>
+          <small>Learning assistant preview</small>
+        </div>
+      </div>
+
+      <div id="chat-messages" class="chat-messages" aria-live="polite">
+        <div class="message tutor-message">
+          Hello! Welcome to your study workspace. What subject would you like help with?
+        </div>
+      </div>
+
+      <form id="tutor-form" class="chat-form">
+        <input id="tutor-input" placeholder="Ask an academic question..." required>
+        <button class="primary-btn" type="submit">Send</button>
+      </form>
+      <p class="calc-note">Preview version: real AI responses require a secure AI service connection.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Code Calculator Studio 3.0</p>
+  <p>Built to make learning smarter.</p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
+
 
